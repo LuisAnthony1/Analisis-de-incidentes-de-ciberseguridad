@@ -3,7 +3,7 @@
 Proyecto Integrador — **UNSAAC** (Pensamiento Computacional e Inteligencia Artificial)  
 **Tema 4:** Análisis de incidentes de ciberseguridad (Clasificación).
 
-- **Google Colab:** [Abrir notebook en Colab](https://colab.research.google.com/drive/1bPCyWRaSgR5CuDueGeE79AMqxoN8nX6O?usp=sharing)
+- **Google Colab:** [Abrir notebook en Colab](https://colab.research.google.com/github/LuisAnthony1/Analisis-de-incidentes-de-ciberseguridad/blob/main/notebooks/01_pipeline.ipynb)
 - **Repositorio:** [LuisAnthony1/Analisis-de-incidentes-de-ciberseguridad](https://github.com/LuisAnthony1/Analisis-de-incidentes-de-ciberseguridad)
 
 ## Arquitectura
