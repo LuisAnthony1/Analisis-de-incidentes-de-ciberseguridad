@@ -18,3 +18,10 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# React / Node / Firebase
+web-react/node_modules/
+web-react/dist/
+.firebase/
+firebase-debug.log
+

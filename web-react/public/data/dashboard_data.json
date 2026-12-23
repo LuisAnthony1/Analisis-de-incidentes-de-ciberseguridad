@@ -1,0 +1,1379 @@
+{
+  "metrics": {
+    "dataset": {
+      "raw_path": "data\\raw\\cybersecurity_incidents.csv",
+      "processed_path": "data\\processed\\cybersecurity_incidents_clean.csv",
+      "train_size": 2000,
+      "test_size": 500
+    },
+    "cleaning": {
+      "initial_rows": 2540,
+      "duplicates_removed": 40,
+      "clean_rows": 2500,
+      "nulls_before": {
+        "source_country": 37,
+        "bytes_transferred": 50,
+        "response_time_min": 50
+      },
+      "nulls_after": 0
+    },
+    "eda": {
+      "numeric_summary": {
+        "bytes_transferred": {
+          "mean": 208544.81,
+          "median": 10285.87,
+          "min": 399.05,
+          "max": 13265794.47,
+          "std": 658355.15
+        },
+        "packets_count": {
+          "mean": 10848.2,
+          "median": 821.5,
+          "min": 15.0,
+          "max": 119197.0,
+          "std": 26328.29
+        },
+        "duration_sec": {
+          "mean": 558.94,
+          "median": 304.41,
+          "min": 5.18,
+          "max": 3565.29,
+          "std": 689.45
+        },
+        "failed_logins": {
+          "mean": 19.76,
+          "median": 2.0,
+          "min": 0.0,
+          "max": 219.0,
+          "std": 47.65
+        },
+        "response_time_min": {
+          "mean": 48.65,
+          "median": 40.46,
+          "min": 2.12,
+          "max": 290.96,
+          "std": 33.26
+        },
+        "financial_impact_usd": {
+          "mean": 7331.92,
+          "median": 2421.76,
+          "min": 40.04,
+          "max": 194747.99,
+          "std": 13646.52
+        }
+      },
+      "attack_type_frequencies": {
+        "Phishing": 639,
+        "Malware": 551,
+        "Brute Force": 393,
+        "DDoS": 391,
+        "SQL Injection": 282,
+        "Ransomware": 244
+      },
+      "severity_frequencies": {
+        "Baja": 646,
+        "Media": 615,
+        "Alta": 601,
+        "Crítica": 638
+      },
+      "blocked_rate_pct": 70.0
+    },
+    "models": {
+      "DecisionTree": {
+        "accuracy": 0.718,
+        "f1_macro": 0.7147,
+        "classification_report": {
+          "Baja": {
+            "precision": 0.8028169014084507,
+            "recall": 0.8837209302325582,
+            "f1-score": 0.8413284132841329,
+            "support": 129.0
+          },
+          "Media": {
+            "precision": 0.5902777777777778,
+            "recall": 0.6910569105691057,
+            "f1-score": 0.6367041198501873,
+            "support": 123.0
+          },
+          "Alta": {
+            "precision": 0.5981308411214953,
+            "recall": 0.5333333333333333,
+            "f1-score": 0.5638766519823789,
+            "support": 120.0
+          },
+          "Crítica": {
+            "precision": 0.897196261682243,
+            "recall": 0.75,
+            "f1-score": 0.8170212765957446,
+            "support": 128.0
+          },
+          "accuracy": 0.718,
+          "macro avg": {
+            "precision": 0.7221054454974918,
+            "recall": 0.7145277935337493,
+            "f1-score": 0.7147326154281108,
+            "support": 500.0
+          },
+          "weighted avg": {
+            "precision": 0.7255687387565267,
+            "recall": 0.718,
+            "f1-score": 0.7181797873947339,
+            "support": 500.0
+          }
+        }
+      },
+      "KNN": {
+        "accuracy": 0.72,
+        "f1_macro": 0.7199,
+        "classification_report": {
+          "Baja": {
+            "precision": 0.8267716535433071,
+            "recall": 0.813953488372093,
+            "f1-score": 0.8203125,
+            "support": 129.0
+          },
+          "Media": {
+            "precision": 0.5918367346938775,
+            "recall": 0.7073170731707317,
+            "f1-score": 0.6444444444444445,
+            "support": 123.0
+          },
+          "Alta": {
+            "precision": 0.6052631578947368,
+            "recall": 0.575,
+            "f1-score": 0.5897435897435898,
+            "support": 120.0
+          },
+          "Crítica": {
+            "precision": 0.8839285714285714,
+            "recall": 0.7734375,
+            "f1-score": 0.825,
+            "support": 128.0
+          },
+          "accuracy": 0.72,
+          "macro avg": {
+            "precision": 0.7269500293901232,
+            "recall": 0.7174270153857061,
+            "f1-score": 0.7198751335470086,
+            "support": 500.0
+          },
+          "weighted avg": {
+            "precision": 0.7304477955293183,
+            "recall": 0.72,
+            "f1-score": 0.7229124198717948,
+            "support": 500.0
+          }
+        }
+      },
+      "NaiveBayes": {
+        "accuracy": 0.614,
+        "f1_macro": 0.5391,
+        "classification_report": {
+          "Baja": {
+            "precision": 0.5990338164251208,
+            "recall": 0.9612403100775194,
+            "f1-score": 0.7380952380952381,
+            "support": 129.0
+          },
+          "Media": {
+            "precision": 0.6666666666666666,
+            "recall": 0.0975609756097561,
+            "f1-score": 0.1702127659574468,
+            "support": 123.0
+          },
+          "Alta": {
+            "precision": 0.5157894736842106,
+            "recall": 0.4083333333333333,
+            "f1-score": 0.4558139534883721,
+            "support": 120.0
+          },
+          "Crítica": {
+            "precision": 0.6777777777777778,
+            "recall": 0.953125,
+            "f1-score": 0.7922077922077922,
+            "support": 128.0
+          },
+          "accuracy": 0.614,
+          "macro avg": {
+            "precision": 0.6148169336384439,
+            "recall": 0.6050649047551522,
+            "f1-score": 0.5390824374372123,
+            "support": 500.0
+          },
+          "weighted avg": {
+            "precision": 0.6158513094330028,
+            "recall": 0.614,
+            "f1-score": 0.5445014554965074,
+            "support": 500.0
+          }
+        }
+      }
+    },
+    "best_model": "KNN",
+    "best_accuracy": 0.72,
+    "correct_examples": [
+      {
+        "attack_type": "Brute Force",
+        "financial_impact_usd": 403.37,
+        "failed_logins": 185,
+        "is_blocked": 1,
+        "actual_severity": "Media",
+        "predicted_severity": "Media"
+      },
+      {
+        "attack_type": "Phishing",
+        "financial_impact_usd": 736.96,
+        "failed_logins": 3,
+        "is_blocked": 1,
+        "actual_severity": "Baja",
+        "predicted_severity": "Baja"
+      },
+      {
+        "attack_type": "DDoS",
+        "financial_impact_usd": 7246.21,
+        "failed_logins": 0,
+        "is_blocked": 1,
+        "actual_severity": "Crítica",
+        "predicted_severity": "Crítica"
+      },
+      {
+        "attack_type": "SQL Injection",
+        "financial_impact_usd": 10356.07,
+        "failed_logins": 3,
+        "is_blocked": 0,
+        "actual_severity": "Crítica",
+        "predicted_severity": "Crítica"
+      },
+      {
+        "attack_type": "Phishing",
+        "financial_impact_usd": 1658.49,
+        "failed_logins": 4,
+        "is_blocked": 1,
+        "actual_severity": "Baja",
+        "predicted_severity": "Baja"
+      }
+    ],
+    "error_examples": [
+      {
+        "attack_type": "Malware",
+        "financial_impact_usd": 8912.19,
+        "failed_logins": 1,
+        "is_blocked": 0,
+        "actual_severity": "Crítica",
+        "predicted_severity": "Alta"
+      },
+      {
+        "attack_type": "DDoS",
+        "financial_impact_usd": 2305.51,
+        "failed_logins": 0,
+        "is_blocked": 1,
+        "actual_severity": "Crítica",
+        "predicted_severity": "Alta"
+      },
+      {
+        "attack_type": "Malware",
+        "financial_impact_usd": 1744.86,
+        "failed_logins": 3,
+        "is_blocked": 1,
+        "actual_severity": "Crítica",
+        "predicted_severity": "Media"
+      },
+      {
+        "attack_type": "Malware",
+        "financial_impact_usd": 3666.18,
+        "failed_logins": 2,
+        "is_blocked": 1,
+        "actual_severity": "Baja",
+        "predicted_severity": "Media"
+      },
+      {
+        "attack_type": "Malware",
+        "financial_impact_usd": 1140.0,
+        "failed_logins": 2,
+        "is_blocked": 0,
+        "actual_severity": "Media",
+        "predicted_severity": "Alta"
+      }
+    ]
+  },
+  "sql_queries": [
+    {
+      "id": "Q1",
+      "title": "Q1: Conteo total de registros y rango temporal (COUNT)",
+      "sql": "-- Consultas SQL de análisis exploratorio y calidad de datos\n-- Proyecto Integrador UNSAAC — CyberPulse IA (Tema 4: Ciberseguridad)\n\n-- Q1: Conteo total de registros y rango temporal (COUNT)\nSELECT\n    COUNT(*) AS total_registros,\n    COUNT(DISTINCT incident_id) AS incidentes_unicos,\n    MIN(timestamp) AS fecha_inicio,\n    MAX(timestamp) AS fecha_fin\nFROM incidents;",
+      "rows": [
+        {
+          "total_registros": 2540,
+          "incidentes_unicos": 2500,
+          "fecha_inicio": "2025-01-01 00:00:00",
+          "fecha_fin": "2025-12-31 18:49:00"
+        }
+      ],
+      "columns": [
+        "total_registros",
+        "incidentes_unicos",
+        "fecha_inicio",
+        "fecha_fin"
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "Q2: Agrupación por categoría de ataque (GROUP BY)",
+      "sql": "-- Q2: Agrupación por categoría de ataque (GROUP BY)\nSELECT\n    attack_type AS tipo_ataque,\n    COUNT(*) AS total_incidentes,\n    ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM incidents), 2) AS porcentaje\nFROM incidents\nGROUP BY attack_type\nORDER BY total_incidentes DESC;",
+      "rows": [
+        {
+          "tipo_ataque": "Phishing",
+          "total_incidentes": 647,
+          "porcentaje": 25.47
+        },
+        {
+          "tipo_ataque": "Malware",
+          "total_incidentes": 561,
+          "porcentaje": 22.09
+        },
+        {
+          "tipo_ataque": "DDoS",
+          "total_incidentes": 403,
+          "porcentaje": 15.87
+        },
+        {
+          "tipo_ataque": "Brute Force",
+          "total_incidentes": 399,
+          "porcentaje": 15.71
+        },
+        {
+          "tipo_ataque": "SQL Injection",
+          "total_incidentes": 286,
+          "porcentaje": 11.26
+        },
+        {
+          "tipo_ataque": "Ransomware",
+          "total_incidentes": 244,
+          "porcentaje": 9.61
+        }
+      ],
+      "columns": [
+        "tipo_ataque",
+        "total_incidentes",
+        "porcentaje"
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "Q3: Medidas agregadas por severidad (AVG, MIN, MAX)",
+      "sql": "-- Q3: Medidas agregadas por severidad (AVG, MIN, MAX)\nSELECT\n    severity AS severidad,\n    COUNT(*) AS cantidad,\n    ROUND(AVG(response_time_min), 2) AS tiempo_respuesta_prom_min,\n    ROUND(AVG(financial_impact_usd), 2) AS impacto_financiero_prom_usd,\n    ROUND(MAX(financial_impact_usd), 2) AS impacto_maximo_usd\nFROM incidents\nGROUP BY severity\nORDER BY impacto_financiero_prom_usd DESC;",
+      "rows": [
+        {
+          "severidad": "Crítica",
+          "cantidad": 649,
+          "tiempo_respuesta_prom_min": 65.69,
+          "impacto_financiero_prom_usd": 18848.92,
+          "impacto_maximo_usd": 194747.99
+        },
+        {
+          "severidad": "Alta",
+          "cantidad": 611,
+          "tiempo_respuesta_prom_min": 51.63,
+          "impacto_financiero_prom_usd": 6740.96,
+          "impacto_maximo_usd": 61734.49
+        },
+        {
+          "severidad": "Media",
+          "cantidad": 624,
+          "tiempo_respuesta_prom_min": 41.76,
+          "impacto_financiero_prom_usd": 2215.53,
+          "impacto_maximo_usd": 24916.76
+        },
+        {
+          "severidad": "Baja",
+          "cantidad": 656,
+          "tiempo_respuesta_prom_min": 35.73,
+          "impacto_financiero_prom_usd": 1120.55,
+          "impacto_maximo_usd": 7616.76
+        }
+      ],
+      "columns": [
+        "severidad",
+        "cantidad",
+        "tiempo_respuesta_prom_min",
+        "impacto_financiero_prom_usd",
+        "impacto_maximo_usd"
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": "Q4: Filtro condicional (WHERE) — Incidentes críticos o altos no bloqueados",
+      "sql": "-- Q4: Filtro condicional (WHERE) — Incidentes críticos o altos no bloqueados\nSELECT\n    attack_type AS tipo_ataque,\n    severity AS severidad,\n    COUNT(*) AS incidentes_no_bloqueados,\n    ROUND(AVG(financial_impact_usd), 2) AS impacto_prom_usd\nFROM incidents\nWHERE is_blocked = 0\n  AND severity IN ('Alta', 'Crítica')\nGROUP BY attack_type, severity\nORDER BY incidentes_no_bloqueados DESC;",
+      "rows": [
+        {
+          "tipo_ataque": "Ransomware",
+          "severidad": "Crítica",
+          "incidentes_no_bloqueados": 131,
+          "impacto_prom_usd": 33772.09
+        },
+        {
+          "tipo_ataque": "Malware",
+          "severidad": "Alta",
+          "incidentes_no_bloqueados": 126,
+          "impacto_prom_usd": 4207.14
+        },
+        {
+          "tipo_ataque": "DDoS",
+          "severidad": "Crítica",
+          "incidentes_no_bloqueados": 103,
+          "impacto_prom_usd": 6957.85
+        },
+        {
+          "tipo_ataque": "SQL Injection",
+          "severidad": "Crítica",
+          "incidentes_no_bloqueados": 75,
+          "impacto_prom_usd": 16782.8
+        },
+        {
+          "tipo_ataque": "SQL Injection",
+          "severidad": "Alta",
+          "incidentes_no_bloqueados": 30,
+          "impacto_prom_usd": 6965.58
+        },
+        {
+          "tipo_ataque": "Malware",
+          "severidad": "Crítica",
+          "incidentes_no_bloqueados": 29,
+          "impacto_prom_usd": 6713.01
+        },
+        {
+          "tipo_ataque": "Brute Force",
+          "severidad": "Alta",
+          "incidentes_no_bloqueados": 25,
+          "impacto_prom_usd": 943.82
+        },
+        {
+          "tipo_ataque": "DDoS",
+          "severidad": "Alta",
+          "incidentes_no_bloqueados": 5,
+          "impacto_prom_usd": 2837.8
+        },
+        {
+          "tipo_ataque": "Phishing",
+          "severidad": "Alta",
+          "incidentes_no_bloqueados": 3,
+          "impacto_prom_usd": 2907.25
+        },
+        {
+          "tipo_ataque": "Brute Force",
+          "severidad": "Crítica",
+          "incidentes_no_bloqueados": 1,
+          "impacto_prom_usd": 904.41
+        }
+      ],
+      "columns": [
+        "tipo_ataque",
+        "severidad",
+        "incidentes_no_bloqueados",
+        "impacto_prom_usd"
+      ]
+    },
+    {
+      "id": "Q5",
+      "title": "Q5: Efectividad por herramienta de detección (GROUP BY + AVG)",
+      "sql": "-- Q5: Efectividad por herramienta de detección (GROUP BY + AVG)\nSELECT\n    detected_by AS herramienta_deteccion,\n    COUNT(*) AS total_detectados,\n    ROUND(AVG(is_blocked) * 100.0, 2) AS tasa_bloqueo_pct,\n    ROUND(AVG(response_time_min), 2) AS tiempo_respuesta_prom_min\nFROM incidents\nGROUP BY detected_by\nORDER BY total_detectados DESC;",
+      "rows": [
+        {
+          "herramienta_deteccion": "SIEM",
+          "total_detectados": 679,
+          "tasa_bloqueo_pct": 68.63,
+          "tiempo_respuesta_prom_min": 50.8
+        },
+        {
+          "herramienta_deteccion": "EDR",
+          "total_detectados": 536,
+          "tasa_bloqueo_pct": 65.3,
+          "tiempo_respuesta_prom_min": 57.2
+        },
+        {
+          "herramienta_deteccion": "Firewall",
+          "total_detectados": 524,
+          "tasa_bloqueo_pct": 70.8,
+          "tiempo_respuesta_prom_min": 41.72
+        },
+        {
+          "herramienta_deteccion": "IDS/IPS",
+          "total_detectados": 515,
+          "tasa_bloqueo_pct": 73.79,
+          "tiempo_respuesta_prom_min": 49.21
+        },
+        {
+          "herramienta_deteccion": "User Report",
+          "total_detectados": 286,
+          "tasa_bloqueo_pct": 73.43,
+          "tiempo_respuesta_prom_min": 39.76
+        }
+      ],
+      "columns": [
+        "herramienta_deteccion",
+        "total_detectados",
+        "tasa_bloqueo_pct",
+        "tiempo_respuesta_prom_min"
+      ]
+    },
+    {
+      "id": "Q6",
+      "title": "Q6: Auditoría inicial de valores faltantes en columnas clave",
+      "sql": "-- Q6: Auditoría inicial de valores faltantes en columnas clave\nSELECT\n    SUM(CASE WHEN bytes_transferred IS NULL THEN 1 ELSE 0 END) AS nulos_bytes,\n    SUM(CASE WHEN response_time_min IS NULL THEN 1 ELSE 0 END) AS nulos_tiempo_respuesta,\n    SUM(CASE WHEN source_country IS NULL THEN 1 ELSE 0 END) AS nulos_pais_origen\nFROM incidents;",
+      "rows": [
+        {
+          "nulos_bytes": 50,
+          "nulos_tiempo_respuesta": 50,
+          "nulos_pais_origen": 37
+        }
+      ],
+      "columns": [
+        "nulos_bytes",
+        "nulos_tiempo_respuesta",
+        "nulos_pais_origen"
+      ]
+    }
+  ],
+  "incidents_sample": [
+    {
+      "incident_id": "INC-0460",
+      "timestamp": "2025-11-22 21:50:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "PE",
+      "financial_impact_usd": 194747.99,
+      "response_time_min": 143.59,
+      "failed_logins": 2,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1068",
+      "timestamp": "2025-03-25 23:42:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "SSH",
+      "source_country": "US",
+      "financial_impact_usd": 130799.59,
+      "response_time_min": 93.0,
+      "failed_logins": 1,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0229",
+      "timestamp": "2025-02-01 11:49:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "DE",
+      "financial_impact_usd": 115344.3,
+      "response_time_min": 57.58,
+      "failed_logins": 2,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2345",
+      "timestamp": "2025-09-27 19:50:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "CN",
+      "financial_impact_usd": 111920.49,
+      "response_time_min": 178.35,
+      "failed_logins": 6,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1204",
+      "timestamp": "2025-03-13 07:52:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "SSH",
+      "source_country": "BR",
+      "financial_impact_usd": 105336.25,
+      "response_time_min": NaN,
+      "failed_logins": 3,
+      "detected_by": "Firewall",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1897",
+      "timestamp": "2025-04-07 00:15:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "PE",
+      "financial_impact_usd": 101952.79,
+      "response_time_min": 99.04,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1496",
+      "timestamp": "2025-10-20 16:42:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "RU",
+      "financial_impact_usd": 100186.69,
+      "response_time_min": 92.8,
+      "failed_logins": 2,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2227",
+      "timestamp": "2025-01-06 14:32:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "IN",
+      "financial_impact_usd": 100026.72,
+      "response_time_min": 124.62,
+      "failed_logins": 3,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1493",
+      "timestamp": "2025-04-19 03:59:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "CN",
+      "financial_impact_usd": 99276.15,
+      "response_time_min": 108.42,
+      "failed_logins": 6,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1777",
+      "timestamp": "2025-07-10 17:33:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "RU",
+      "financial_impact_usd": 98691.21,
+      "response_time_min": 66.98,
+      "failed_logins": 4,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1935",
+      "timestamp": "2025-05-23 02:07:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "RU",
+      "financial_impact_usd": 95961.43,
+      "response_time_min": 68.38,
+      "failed_logins": 7,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2453",
+      "timestamp": "2025-11-09 02:07:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "NL",
+      "financial_impact_usd": 91926.63,
+      "response_time_min": 81.1,
+      "failed_logins": 6,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1865",
+      "timestamp": "2025-11-25 23:49:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "PE",
+      "financial_impact_usd": 84972.43,
+      "response_time_min": 162.06,
+      "failed_logins": 2,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0848",
+      "timestamp": "2025-09-04 01:30:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "DE",
+      "financial_impact_usd": 84858.62,
+      "response_time_min": 50.65,
+      "failed_logins": 5,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1525",
+      "timestamp": "2025-04-19 18:02:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "CN",
+      "financial_impact_usd": 81399.29,
+      "response_time_min": 87.93,
+      "failed_logins": 4,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1988",
+      "timestamp": "2025-08-11 15:48:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "NL",
+      "financial_impact_usd": 80181.13,
+      "response_time_min": 83.96,
+      "failed_logins": 3,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1700",
+      "timestamp": "2025-05-24 08:08:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "IN",
+      "financial_impact_usd": 78432.55,
+      "response_time_min": 167.49,
+      "failed_logins": 4,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0527",
+      "timestamp": "2025-08-03 10:18:00",
+      "attack_type": "SQL Injection",
+      "target_system": "Web Server",
+      "protocol": "HTTPS",
+      "source_country": "DE",
+      "financial_impact_usd": 77744.41,
+      "response_time_min": 76.59,
+      "failed_logins": 5,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0955",
+      "timestamp": "2025-09-06 05:15:00",
+      "attack_type": "SQL Injection",
+      "target_system": "Web Server",
+      "protocol": "HTTPS",
+      "source_country": "US",
+      "financial_impact_usd": 77225.86,
+      "response_time_min": 115.64,
+      "failed_logins": 2,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1662",
+      "timestamp": "2025-12-11 14:42:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "IN",
+      "financial_impact_usd": 75344.12,
+      "response_time_min": 101.46,
+      "failed_logins": 3,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1773",
+      "timestamp": "2025-12-19 08:24:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "IN",
+      "financial_impact_usd": 71798.03,
+      "response_time_min": 135.85,
+      "failed_logins": 2,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0609",
+      "timestamp": "2025-08-10 18:41:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "HTTPS",
+      "source_country": "NL",
+      "financial_impact_usd": 71351.49,
+      "response_time_min": 119.46,
+      "failed_logins": 3,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1043",
+      "timestamp": "2025-05-08 22:52:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "HTTPS",
+      "source_country": "PE",
+      "financial_impact_usd": 70485.5,
+      "response_time_min": 49.89,
+      "failed_logins": 4,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0947",
+      "timestamp": "2025-04-06 08:42:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "US",
+      "financial_impact_usd": 68264.76,
+      "response_time_min": 80.46,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1284",
+      "timestamp": "2025-03-05 03:41:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "US",
+      "financial_impact_usd": 66652.9,
+      "response_time_min": 100.64,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0122",
+      "timestamp": "2025-08-14 10:47:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "SSH",
+      "source_country": "BR",
+      "financial_impact_usd": 66323.29,
+      "response_time_min": 92.46,
+      "failed_logins": 2,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2380",
+      "timestamp": "2025-05-20 05:09:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "US",
+      "financial_impact_usd": 66253.28,
+      "response_time_min": 68.58,
+      "failed_logins": 7,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2193",
+      "timestamp": "2025-07-27 00:56:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "US",
+      "financial_impact_usd": 65975.78,
+      "response_time_min": 88.23,
+      "failed_logins": 2,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0158",
+      "timestamp": "2025-02-14 15:15:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "US",
+      "financial_impact_usd": 63253.38,
+      "response_time_min": 92.13,
+      "failed_logins": 6,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1918",
+      "timestamp": "2025-01-08 11:04:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "BR",
+      "financial_impact_usd": 62752.75,
+      "response_time_min": 48.67,
+      "failed_logins": 3,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1009",
+      "timestamp": "2025-01-26 11:33:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "RU",
+      "financial_impact_usd": 62569.05,
+      "response_time_min": 126.78,
+      "failed_logins": 3,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0674",
+      "timestamp": "2025-08-26 04:29:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "SSH",
+      "source_country": "PE",
+      "financial_impact_usd": 61852.18,
+      "response_time_min": 105.1,
+      "failed_logins": 1,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2387",
+      "timestamp": "2025-10-15 13:21:00",
+      "attack_type": "SQL Injection",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "RU",
+      "financial_impact_usd": 61734.49,
+      "response_time_min": 50.67,
+      "failed_logins": 4,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 1,
+      "severity": "Alta"
+    },
+    {
+      "incident_id": "INC-1454",
+      "timestamp": "2025-09-05 04:03:00",
+      "attack_type": "SQL Injection",
+      "target_system": "Web Server",
+      "protocol": "HTTPS",
+      "source_country": "CN",
+      "financial_impact_usd": 59367.67,
+      "response_time_min": 106.61,
+      "failed_logins": 7,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0564",
+      "timestamp": "2025-02-07 17:06:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "US",
+      "financial_impact_usd": 59325.83,
+      "response_time_min": 140.72,
+      "failed_logins": 6,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0318",
+      "timestamp": "2025-02-08 16:03:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "RU",
+      "financial_impact_usd": 59263.72,
+      "response_time_min": 112.98,
+      "failed_logins": 3,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0368",
+      "timestamp": "2025-08-01 16:17:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "RU",
+      "financial_impact_usd": 59122.18,
+      "response_time_min": 99.96,
+      "failed_logins": 7,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0300",
+      "timestamp": "2025-11-05 21:57:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "TCP",
+      "source_country": "BR",
+      "financial_impact_usd": 58371.7,
+      "response_time_min": 105.02,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0394",
+      "timestamp": "2025-10-27 04:12:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "BR",
+      "financial_impact_usd": 58340.58,
+      "response_time_min": 102.89,
+      "failed_logins": 7,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1379",
+      "timestamp": "2025-07-30 01:34:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "SSH",
+      "source_country": "US",
+      "financial_impact_usd": 58139.65,
+      "response_time_min": 88.53,
+      "failed_logins": 2,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1419",
+      "timestamp": "2025-12-25 02:00:00",
+      "attack_type": "SQL Injection",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "CN",
+      "financial_impact_usd": 57513.54,
+      "response_time_min": 73.21,
+      "failed_logins": 5,
+      "detected_by": "Firewall",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1308",
+      "timestamp": "2025-02-15 04:22:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "HTTPS",
+      "source_country": "CN",
+      "financial_impact_usd": 56865.02,
+      "response_time_min": 109.06,
+      "failed_logins": 5,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1965",
+      "timestamp": "2025-01-30 15:13:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "CN",
+      "financial_impact_usd": 56756.92,
+      "response_time_min": 168.97,
+      "failed_logins": 2,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0159",
+      "timestamp": "2025-02-20 08:48:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "TCP",
+      "source_country": "NL",
+      "financial_impact_usd": 55374.02,
+      "response_time_min": 93.92,
+      "failed_logins": 6,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2021",
+      "timestamp": "2025-07-09 11:14:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "CN",
+      "financial_impact_usd": 55215.41,
+      "response_time_min": 84.85,
+      "failed_logins": 4,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1466",
+      "timestamp": "2025-07-09 04:20:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "BR",
+      "financial_impact_usd": 53976.81,
+      "response_time_min": 128.71,
+      "failed_logins": 1,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2284",
+      "timestamp": "2025-01-12 00:38:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "HTTPS",
+      "source_country": "DE",
+      "financial_impact_usd": 53736.93,
+      "response_time_min": 103.34,
+      "failed_logins": 3,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0467",
+      "timestamp": "2025-01-13 09:04:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "HTTPS",
+      "source_country": "US",
+      "financial_impact_usd": 52781.55,
+      "response_time_min": 60.97,
+      "failed_logins": 6,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1335",
+      "timestamp": "2025-01-25 07:32:00",
+      "attack_type": "SQL Injection",
+      "target_system": "Web Server",
+      "protocol": "HTTPS",
+      "source_country": "US",
+      "financial_impact_usd": 52735.97,
+      "response_time_min": 116.19,
+      "failed_logins": 4,
+      "detected_by": "IDS/IPS",
+      "is_blocked": 1,
+      "severity": "Alta"
+    },
+    {
+      "incident_id": "INC-1051",
+      "timestamp": "2025-06-01 10:34:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "SSH",
+      "source_country": "RU",
+      "financial_impact_usd": 52286.66,
+      "response_time_min": 96.21,
+      "failed_logins": 2,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2255",
+      "timestamp": "2025-03-17 16:20:00",
+      "attack_type": "SQL Injection",
+      "target_system": "Database",
+      "protocol": "HTTPS",
+      "source_country": "CN",
+      "financial_impact_usd": 50983.0,
+      "response_time_min": 63.64,
+      "failed_logins": 0,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1316",
+      "timestamp": "2025-01-21 18:33:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "HTTPS",
+      "source_country": "DE",
+      "financial_impact_usd": 50455.11,
+      "response_time_min": 89.52,
+      "failed_logins": 3,
+      "detected_by": "SIEM",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0807",
+      "timestamp": "2025-06-06 01:08:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "PE",
+      "financial_impact_usd": 50368.22,
+      "response_time_min": 102.14,
+      "failed_logins": 5,
+      "detected_by": "SIEM",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1746",
+      "timestamp": "2025-11-09 03:14:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "TCP",
+      "source_country": "NL",
+      "financial_impact_usd": 50012.85,
+      "response_time_min": 98.03,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0391",
+      "timestamp": "2025-03-07 09:06:00",
+      "attack_type": "Ransomware",
+      "target_system": "Database",
+      "protocol": "TCP",
+      "source_country": "PE",
+      "financial_impact_usd": 49976.99,
+      "response_time_min": 91.66,
+      "failed_logins": 5,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0586",
+      "timestamp": "2025-09-28 00:55:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "RU",
+      "financial_impact_usd": 49784.28,
+      "response_time_min": 63.34,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-2280",
+      "timestamp": "2025-07-15 01:09:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "CN",
+      "financial_impact_usd": 49314.9,
+      "response_time_min": 290.96,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1162",
+      "timestamp": "2025-03-23 00:18:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "DE",
+      "financial_impact_usd": 48768.42,
+      "response_time_min": 91.73,
+      "failed_logins": 1,
+      "detected_by": "User Report",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-1485",
+      "timestamp": "2025-09-18 07:58:00",
+      "attack_type": "Ransomware",
+      "target_system": "Cloud Storage",
+      "protocol": "TCP",
+      "source_country": "CN",
+      "financial_impact_usd": 48368.42,
+      "response_time_min": 110.44,
+      "failed_logins": 6,
+      "detected_by": "EDR",
+      "is_blocked": 1,
+      "severity": "Crítica"
+    },
+    {
+      "incident_id": "INC-0930",
+      "timestamp": "2025-04-04 20:38:00",
+      "attack_type": "Ransomware",
+      "target_system": "Endpoint",
+      "protocol": "TCP",
+      "source_country": "PE",
+      "financial_impact_usd": 48287.57,
+      "response_time_min": 67.14,
+      "failed_logins": 4,
+      "detected_by": "EDR",
+      "is_blocked": 0,
+      "severity": "Crítica"
+    }
+  ]
+}
