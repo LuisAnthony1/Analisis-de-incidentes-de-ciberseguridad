@@ -1,0 +1,297 @@
+{
+  "dataset": {
+    "raw_path": "data\\raw\\cybersecurity_incidents.csv",
+    "processed_path": "data\\processed\\cybersecurity_incidents_clean.csv",
+    "train_size": 2000,
+    "test_size": 500
+  },
+  "cleaning": {
+    "initial_rows": 2540,
+    "duplicates_removed": 40,
+    "clean_rows": 2500,
+    "nulls_before": {
+      "source_country": 37,
+      "bytes_transferred": 50,
+      "response_time_min": 50
+    },
+    "nulls_after": 0
+  },
+  "eda": {
+    "numeric_summary": {
+      "bytes_transferred": {
+        "mean": 208544.81,
+        "median": 10285.87,
+        "min": 399.05,
+        "max": 13265794.47,
+        "std": 658355.15
+      },
+      "packets_count": {
+        "mean": 10848.2,
+        "median": 821.5,
+        "min": 15.0,
+        "max": 119197.0,
+        "std": 26328.29
+      },
+      "duration_sec": {
+        "mean": 558.94,
+        "median": 304.41,
+        "min": 5.18,
+        "max": 3565.29,
+        "std": 689.45
+      },
+      "failed_logins": {
+        "mean": 19.76,
+        "median": 2.0,
+        "min": 0.0,
+        "max": 219.0,
+        "std": 47.65
+      },
+      "response_time_min": {
+        "mean": 48.65,
+        "median": 40.46,
+        "min": 2.12,
+        "max": 290.96,
+        "std": 33.26
+      },
+      "financial_impact_usd": {
+        "mean": 7331.92,
+        "median": 2421.76,
+        "min": 40.04,
+        "max": 194747.99,
+        "std": 13646.52
+      }
+    },
+    "attack_type_frequencies": {
+      "Phishing": 639,
+      "Malware": 551,
+      "Brute Force": 393,
+      "DDoS": 391,
+      "SQL Injection": 282,
+      "Ransomware": 244
+    },
+    "severity_frequencies": {
+      "Baja": 646,
+      "Media": 615,
+      "Alta": 601,
+      "Crítica": 638
+    },
+    "blocked_rate_pct": 70.0
+  },
+  "models": {
+    "DecisionTree": {
+      "accuracy": 0.718,
+      "f1_macro": 0.7147,
+      "classification_report": {
+        "Baja": {
+          "precision": 0.8028169014084507,
+          "recall": 0.8837209302325582,
+          "f1-score": 0.8413284132841329,
+          "support": 129.0
+        },
+        "Media": {
+          "precision": 0.5902777777777778,
+          "recall": 0.6910569105691057,
+          "f1-score": 0.6367041198501873,
+          "support": 123.0
+        },
+        "Alta": {
+          "precision": 0.5981308411214953,
+          "recall": 0.5333333333333333,
+          "f1-score": 0.5638766519823789,
+          "support": 120.0
+        },
+        "Crítica": {
+          "precision": 0.897196261682243,
+          "recall": 0.75,
+          "f1-score": 0.8170212765957446,
+          "support": 128.0
+        },
+        "accuracy": 0.718,
+        "macro avg": {
+          "precision": 0.7221054454974918,
+          "recall": 0.7145277935337493,
+          "f1-score": 0.7147326154281108,
+          "support": 500.0
+        },
+        "weighted avg": {
+          "precision": 0.7255687387565267,
+          "recall": 0.718,
+          "f1-score": 0.7181797873947339,
+          "support": 500.0
+        }
+      }
+    },
+    "KNN": {
+      "accuracy": 0.72,
+      "f1_macro": 0.7199,
+      "classification_report": {
+        "Baja": {
+          "precision": 0.8267716535433071,
+          "recall": 0.813953488372093,
+          "f1-score": 0.8203125,
+          "support": 129.0
+        },
+        "Media": {
+          "precision": 0.5918367346938775,
+          "recall": 0.7073170731707317,
+          "f1-score": 0.6444444444444445,
+          "support": 123.0
+        },
+        "Alta": {
+          "precision": 0.6052631578947368,
+          "recall": 0.575,
+          "f1-score": 0.5897435897435898,
+          "support": 120.0
+        },
+        "Crítica": {
+          "precision": 0.8839285714285714,
+          "recall": 0.7734375,
+          "f1-score": 0.825,
+          "support": 128.0
+        },
+        "accuracy": 0.72,
+        "macro avg": {
+          "precision": 0.7269500293901232,
+          "recall": 0.7174270153857061,
+          "f1-score": 0.7198751335470086,
+          "support": 500.0
+        },
+        "weighted avg": {
+          "precision": 0.7304477955293183,
+          "recall": 0.72,
+          "f1-score": 0.7229124198717948,
+          "support": 500.0
+        }
+      }
+    },
+    "NaiveBayes": {
+      "accuracy": 0.614,
+      "f1_macro": 0.5391,
+      "classification_report": {
+        "Baja": {
+          "precision": 0.5990338164251208,
+          "recall": 0.9612403100775194,
+          "f1-score": 0.7380952380952381,
+          "support": 129.0
+        },
+        "Media": {
+          "precision": 0.6666666666666666,
+          "recall": 0.0975609756097561,
+          "f1-score": 0.1702127659574468,
+          "support": 123.0
+        },
+        "Alta": {
+          "precision": 0.5157894736842106,
+          "recall": 0.4083333333333333,
+          "f1-score": 0.4558139534883721,
+          "support": 120.0
+        },
+        "Crítica": {
+          "precision": 0.6777777777777778,
+          "recall": 0.953125,
+          "f1-score": 0.7922077922077922,
+          "support": 128.0
+        },
+        "accuracy": 0.614,
+        "macro avg": {
+          "precision": 0.6148169336384439,
+          "recall": 0.6050649047551522,
+          "f1-score": 0.5390824374372123,
+          "support": 500.0
+        },
+        "weighted avg": {
+          "precision": 0.6158513094330028,
+          "recall": 0.614,
+          "f1-score": 0.5445014554965074,
+          "support": 500.0
+        }
+      }
+    }
+  },
+  "best_model": "KNN",
+  "best_accuracy": 0.72,
+  "correct_examples": [
+    {
+      "attack_type": "Brute Force",
+      "financial_impact_usd": 403.37,
+      "failed_logins": 185,
+      "is_blocked": 1,
+      "actual_severity": "Media",
+      "predicted_severity": "Media"
+    },
+    {
+      "attack_type": "Phishing",
+      "financial_impact_usd": 736.96,
+      "failed_logins": 3,
+      "is_blocked": 1,
+      "actual_severity": "Baja",
+      "predicted_severity": "Baja"
+    },
+    {
+      "attack_type": "DDoS",
+      "financial_impact_usd": 7246.21,
+      "failed_logins": 0,
+      "is_blocked": 1,
+      "actual_severity": "Crítica",
+      "predicted_severity": "Crítica"
+    },
+    {
+      "attack_type": "SQL Injection",
+      "financial_impact_usd": 10356.07,
+      "failed_logins": 3,
+      "is_blocked": 0,
+      "actual_severity": "Crítica",
+      "predicted_severity": "Crítica"
+    },
+    {
+      "attack_type": "Phishing",
+      "financial_impact_usd": 1658.49,
+      "failed_logins": 4,
+      "is_blocked": 1,
+      "actual_severity": "Baja",
+      "predicted_severity": "Baja"
+    }
+  ],
+  "error_examples": [
+    {
+      "attack_type": "Malware",
+      "financial_impact_usd": 8912.19,
+      "failed_logins": 1,
+      "is_blocked": 0,
+      "actual_severity": "Crítica",
+      "predicted_severity": "Alta"
+    },
+    {
+      "attack_type": "DDoS",
+      "financial_impact_usd": 2305.51,
+      "failed_logins": 0,
+      "is_blocked": 1,
+      "actual_severity": "Crítica",
+      "predicted_severity": "Alta"
+    },
+    {
+      "attack_type": "Malware",
+      "financial_impact_usd": 1744.86,
+      "failed_logins": 3,
+      "is_blocked": 1,
+      "actual_severity": "Crítica",
+      "predicted_severity": "Media"
+    },
+    {
+      "attack_type": "Malware",
+      "financial_impact_usd": 3666.18,
+      "failed_logins": 2,
+      "is_blocked": 1,
+      "actual_severity": "Baja",
+      "predicted_severity": "Media"
+    },
+    {
+      "attack_type": "Malware",
+      "financial_impact_usd": 1140.0,
+      "failed_logins": 2,
+      "is_blocked": 0,
+      "actual_severity": "Media",
+      "predicted_severity": "Alta"
+    }
+  ]
+}
