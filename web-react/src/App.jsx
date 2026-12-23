@@ -167,7 +167,7 @@ export default function App() {
             <span className="brand-mark">
               <Shield size={17} />
             </span>
-            <span>CyberPulse IA</span>
+            <span>Análisis de Incidentes de Ciberseguridad</span>
           </div>
 
           <nav className="nav-tabs" aria-label="Navegación principal">
@@ -682,7 +682,7 @@ export default function App() {
         )}
 
         <footer className="footer">
-          <span>CyberPulse IA — Proyecto Integrador UNSAAC (Tema 4: Ciberseguridad)</span>
+          <span>Análisis de Incidentes de Ciberseguridad — Proyecto Integrador UNSAAC (Tema 4)</span>
           <span>
             <a
               href="https://github.com/LuisAnthony1/Analisis-de-incidentes-de-ciberseguridad"
