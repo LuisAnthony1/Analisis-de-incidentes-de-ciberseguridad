@@ -48,6 +48,7 @@ def export_all() -> None:
     with sqlite3.connect(DB_PATH) as conn:
         for q in queries:
             df_res = pd.read_sql_query(q["sql"], conn)
+            df_res = df_res.astype(object).where(pd.notnull(df_res), None)
             q["rows"] = df_res.to_dict(orient="records")
             q["columns"] = list(df_res.columns)
 
@@ -62,6 +63,7 @@ def export_all() -> None:
             """,
             conn,
         )
+        sample_df = sample_df.astype(object).where(pd.notnull(sample_df), None)
 
     payload = {
         "metrics": metrics,
@@ -70,7 +72,7 @@ def export_all() -> None:
     }
 
     (WEB_DATA_DIR / "dashboard_data.json").write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8"
     )
 
     for png in FIGURES_DIR.glob("*.png"):

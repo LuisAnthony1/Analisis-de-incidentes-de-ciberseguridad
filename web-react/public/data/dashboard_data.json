@@ -599,7 +599,7 @@
       "protocol": "SSH",
       "source_country": "BR",
       "financial_impact_usd": 105336.25,
-      "response_time_min": NaN,
+      "response_time_min": null,
       "failed_logins": 3,
       "detected_by": "Firewall",
       "is_blocked": 1,
