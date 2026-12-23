@@ -1,6 +1,6 @@
 """
 Etapa 2: Ingesta del dataset CSV hacia SQLite y ejecución de consultas SQL con evidencia.
-Proyecto Integrador UNSAAC — CyberPulse IA.
+Proyecto Integrador UNSAAC — Análisis de Incidentes de Ciberseguridad.
 """
 
 import sqlite3

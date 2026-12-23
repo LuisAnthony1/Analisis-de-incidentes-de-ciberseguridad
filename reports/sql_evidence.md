@@ -6,7 +6,7 @@ Base de datos: `db/incidents.db` | Tabla: `incidents` | Registros cargados: **25
 
 ```sql
 -- Consultas SQL de análisis exploratorio y calidad de datos
--- Proyecto Integrador UNSAAC — CyberPulse IA (Tema 4: Ciberseguridad)
+-- Proyecto Integrador UNSAAC — Análisis de Incidentes de Ciberseguridad (Tema 4)
 
 -- Q1: Conteo total de registros y rango temporal (COUNT)
 SELECT

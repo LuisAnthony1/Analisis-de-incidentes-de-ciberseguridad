@@ -1,7 +1,7 @@
 """
 Etapas 3, 4, 5 y 6: EDA, limpieza, split 80/20, entrenamiento (Decision Tree, KNN, Naive Bayes),
 evaluación, gráficos y exportación de modelo + métricas.
-Proyecto Integrador UNSAAC — CyberPulse IA.
+Proyecto Integrador UNSAAC — Análisis de Incidentes de Ciberseguridad.
 """
 
 import json

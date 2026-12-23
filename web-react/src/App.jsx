@@ -151,7 +151,7 @@ export default function App() {
   if (!data) {
     return (
       <div className="page">
-        <div className="surface">Cargando datos del proyecto CyberPulse IA...</div>
+        <div className="surface">Cargando datos de Análisis de Incidentes de Ciberseguridad...</div>
       </div>
     )
   }

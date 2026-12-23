@@ -1,4 +1,4 @@
-# CyberPulse IA — Análisis y Clasificación de Incidentes de Ciberseguridad
+# Análisis y Clasificación de Incidentes de Ciberseguridad
 
 Proyecto Integrador — **UNSAAC** (Pensamiento Computacional e Inteligencia Artificial)  
 **Tema 4:** Análisis de incidentes de ciberseguridad (Clasificación).

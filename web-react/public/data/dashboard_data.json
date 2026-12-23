@@ -300,7 +300,7 @@
     {
       "id": "Q1",
       "title": "Q1: Conteo total de registros y rango temporal (COUNT)",
-      "sql": "-- Consultas SQL de análisis exploratorio y calidad de datos\n-- Proyecto Integrador UNSAAC — CyberPulse IA (Tema 4: Ciberseguridad)\n\n-- Q1: Conteo total de registros y rango temporal (COUNT)\nSELECT\n    COUNT(*) AS total_registros,\n    COUNT(DISTINCT incident_id) AS incidentes_unicos,\n    MIN(timestamp) AS fecha_inicio,\n    MAX(timestamp) AS fecha_fin\nFROM incidents;",
+      "sql": "-- Consultas SQL de análisis exploratorio y calidad de datos\n-- Proyecto Integrador UNSAAC — Análisis de Incidentes de Ciberseguridad (Tema 4)\n\n-- Q1: Conteo total de registros y rango temporal (COUNT)\nSELECT\n    COUNT(*) AS total_registros,\n    COUNT(DISTINCT incident_id) AS incidentes_unicos,\n    MIN(timestamp) AS fecha_inicio,\n    MAX(timestamp) AS fecha_fin\nFROM incidents;",
       "rows": [
         {
           "total_registros": 2540,

@@ -1,6 +1,6 @@
 """
 Generador reproducible del dataset sintético y anonimizado de incidentes de ciberseguridad.
-Proyecto Integrador UNSAAC — CyberPulse IA (Tema 4: Clasificación).
+Proyecto Integrador UNSAAC — Análisis de Incidentes de Ciberseguridad (Tema 4: Clasificación).
 """
 
 from pathlib import Path

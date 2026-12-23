@@ -1,5 +1,5 @@
 """
-CyberPulse IA — Dashboard interactivo y predictor de severidad de incidentes.
+Análisis de Incidentes de Ciberseguridad — Dashboard interactivo y predictor de severidad.
 Conectado a db/incidents.db, models/model.joblib y reports/metrics.json.
 """
 
@@ -18,7 +18,7 @@ METRICS_PATH = ROOT_DIR / "reports" / "metrics.json"
 FIGURES_DIR = ROOT_DIR / "reports" / "figures"
 
 st.set_page_config(
-    page_title="CyberPulse IA — Análisis de Incidentes",
+    page_title="Análisis de Incidentes de Ciberseguridad",
     page_icon="🛡️",
     layout="wide",
 )
@@ -41,7 +41,7 @@ def load_sql_data(query: str) -> pd.DataFrame:
 
 
 def main():
-    st.title("🛡️ CyberPulse IA — Análisis y Clasificación de Incidentes de Ciberseguridad")
+    st.title("🛡️ Análisis y Clasificación de Incidentes de Ciberseguridad")
     st.caption("Proyecto Integrador UNSAAC • Pensamiento Computacional e Inteligencia Artificial (Tema 4)")
 
     if not DB_PATH.exists() or not MODEL_PATH.exists() or not METRICS_PATH.exists():
